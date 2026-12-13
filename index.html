@@ -1,0 +1,151 @@
+!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>Soko la Umeme</title>
+<meta name="claude:search" content="Tovuti ya soko la vifaa vya umeme: nunua au uza pasi, laptop, simu na TV. Ina utafutaji, vichujio vya aina, kikapu cha kununua na fomu ya kuuza kifaa. Rangi ya njano na bluu-nyeusi, kama soko la mtandaoni.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f3ea;--ink:#14213d;--card:#fff;--line:#d9d3c0;--accent:#ffb703;--accent-ink:#14213d;--muted:#5b6275;--ok:#1b7f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--ink:#f1efe6;--card:#18223a;--line:#2b3858;--muted:#9aa4bd}}
+:root[data-theme="dark"]{--bg:#0f1626;--ink:#f1efe6;--card:#18223a;--line:#2b3858;--muted:#9aa4bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;line-height:1.5}
+header{background:#14213d;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-size:1.3rem;font-weight:800;margin-right:auto}
+.logo b{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:9px 14px;font-weight:700}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3a86ff;outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 6px;line-height:1.15}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.tools input{flex:1 1 200px;width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{font-size:3.6rem;text-align:center;padding:22px 0;background:color-mix(in srgb,var(--accent) 22%,var(--card))}
+.info{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{margin:0;font-size:1.02rem}
+.info small{color:var(--muted)}
+.price{font-weight:800;font-size:1.1rem;margin-top:auto;padding-top:6px}
+.tag{font-size:.75rem;color:var(--ok);font-weight:700}
+.item .btn{margin:0 12px 12px}
+.sell{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.sell h2{margin:0 0 10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:3px}
+aside{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:var(--card);color:var(--ink);border-left:1px solid var(--line);padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(100%);transition:transform .25s;z-index:10;overflow:auto}
+aside.open{transform:none}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.line button{border:0;background:none;color:#c1121f;font-weight:700}
+.msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;display:none;z-index:20}
+footer{text-align:center;color:var(--muted);padding:30px 16px;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Soko la <b>Umeme</b></div>
+  <button class="btn alt" onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">Uza kifaa</button>
+  <button class="btn" onclick="toggleCart(true)">Kikapu (<span id="count">0</span>)</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Nunua na uza vifaa vya umeme kwa bei nzuri</h1>
+    <p>Pasi, laptop, simu na TV. Tafuta kifaa, kiweke kwenye kikapu, au weka cha kwako sokoni.</p>
+  </section>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tafuta kifaa..." aria-label="Tafuta kifaa">
+    <select id="sort" style="width:auto" aria-label="Panga">
+      <option value="">Panga kwa</option>
+      <option value="asc">Bei: ndogo hadi kubwa</option>
+      <option value="desc">Bei: kubwa hadi ndogo</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="sell" id="sell">
+    <h2>Uza kifaa chako</h2>
+    <div class="row">
+      <div><label for="n">Jina la kifaa</label><input id="n" placeholder="Mf. Samsung A15"></div>
+      <div><label for="c">Aina</label><select id="c"><option>Simu</option><option>Laptop</option><option>TV</option><option>Pasi</option><option>Nyingine</option></select></div>
+      <div><label for="p">Bei (TSh)</label><input id="p" type="number" min="0" placeholder="350000"></div>
+      <div><label for="s">Hali</label><select id="s"><option>Mpya</option><option>Imetumika</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="ph">Namba ya simu ya muuzaji</label><input id="ph" type="tel" placeholder="07xx xxx xxx"></div>
+    </div>
+    <button class="btn" onclick="addItem()">Weka sokoni</button>
+  </section>
+</main>
+
+<aside id="cart" aria-label="Kikapu">
+  <div class="line"><strong>Kikapu chako</strong><button onclick="toggleCart(false)">Funga</button></div>
+  <div id="lines"></div>
+  <p><strong>Jumla: <span id="total">0</span></strong></p>
+  <button class="btn" onclick="checkout()">Kamilisha oda</button>
+</aside>
+<div class="msg" id="msg" role="status"></div>
+<footer>Soko la Umeme. Mfano wa tovuti, malipo hayajaunganishwa.</footer>
+
+<script>
+var icons={Simu:"📱",Laptop:"💻",TV:"📺",Pasi:"♨️",Nyingine:"🔌"};
+var items=[
+ {id:1,n:"iPhone 13 128GB",c:"Simu",p:1450000,s:"Imetumika",ph:"0712 000 111"},
+ {id:2,n:"Samsung Galaxy A15",c:"Simu",p:420000,s:"Mpya",ph:"0754 222 333"},
+ {id:3,n:"HP Pavilion i5 8GB",c:"Laptop",p:1250000,s:"Imetumika",ph:"0713 444 555"},
+ {id:4,n:"Lenovo IdeaPad i3",c:"Laptop",p:980000,s:"Mpya",ph:"0765 666 777"},
+ {id:5,n:"TV Hisense 43 inchi Smart",c:"TV",p:890000,s:"Mpya",ph:"0716 888 999"},
+ {id:6,n:"TV LG 32 inchi",c:"TV",p:520000,s:"Imetumika",ph:"0755 123 456"},
+ {id:7,n:"Pasi ya mvuke Philips",c:"Pasi",p:65000,s:"Mpya",ph:"0717 321 654"},
+ {id:8,n:"Pasi ya kawaida Sayona",c:"Pasi",p:25000,s:"Mpya",ph:"0766 987 654"}
+];
+var cart=[],cat="Zote",nextId=100;
+var cats=["Zote","Simu","Laptop","TV","Pasi","Nyingine"];
+try{var saved=JSON.parse(localStorage.getItem("soko-items")||"null");if(saved&&saved.length){items=saved;nextId=Math.max.apply(null,items.map(function(i){return i.id}))+1}}catch(e){}
+function save(){try{localStorage.setItem("soko-items",JSON.stringify(items))}catch(e){}}
+function fmt(n){return "TSh "+Number(n).toLocaleString("en-US")}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function toast(t){var m=document.getElementById("msg");m.textContent=t;m.style.display="block";setTimeout(function(){m.style.display="none"},2200)}
+function chips(){document.getElementById("chips").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" onclick="setCat(\''+c+'\')">'+c+'</button>'}).join("")}
+function setCat(c){cat=c;chips();render()}
+function render(){
+  var q=document.getElementById("q").value.toLowerCase(),so=document.getElementById("sort").value;
+  var list=items.filter(function(i){return(cat==="Zote"||i.c===cat)&&i.n.toLowerCase().indexOf(q)>-1});
+  if(so==="asc")list.sort(function(a,b){return a.p-b.p});
+  if(so==="desc")list.sort(function(a,b){return b.p-a.p});
+  document.getElementById("grid").innerHTML=list.length?list.map(function(i){
+    return '<article class="item"><div class="pic" aria-hidden="true">'+(icons[i.c]||"🔌")+'</div><div class="info"><h3>'+esc(i.n)+'</h3><small>'+esc(i.c)+' · <span class="tag">'+esc(i.s)+'</span></small><small>Muuzaji: '+esc(i.ph||"-")+'</small><div class="price">'+fmt(i.p)+'</div></div><button class="btn" onclick="add('+i.id+')">Weka kikapuni</button></article>'}).join(""):'<p>Hakuna kifaa kilichopatikana. Jaribu neno lingine au weka kifaa chako sokoni.</p>';
+}
+function add(id){var it=items.find(function(i){return i.id===id});if(cart.indexOf(it)<0){cart.push(it);toast("Kimewekwa kikapuni")}else toast("Kipo tayari kikapuni");drawCart()}
+function drawCart(){
+  document.getElementById("count").textContent=cart.length;
+  document.getElementById("lines").innerHTML=cart.length?cart.map(function(i,k){return '<div class="line"><span>'+esc(i.n)+'<br><small>'+fmt(i.p)+'</small></span><button onclick="rm('+k+')">Ondoa</button></div>'}).join(""):"<p>Kikapu ni tupu. Chagua kifaa ukiweke hapa.</p>";
+  document.getElementById("total").textContent=fmt(cart.reduce(function(s,i){return s+i.p},0));
+}
+function rm(k){cart.splice(k,1);drawCart()}
+function toggleCart(o){document.getElementById("cart").classList.toggle("open",o)}
+function checkout(){if(!cart.length){toast("Kikapu ni tupu");return}toast("Oda imepokelewa. Wauzaji watawasiliana nawe.");cart=[];drawCart();toggleCart(false)}
+function addItem(){
+  var n=document.getElementById("n").value.trim(),p=Number(document.getElementById("p").value);
+  if(!n||!p){toast("Jaza jina na bei ya kifaa");return}
+  items.unshift({id:nextId++,n:n,c:document.getElementById("c").value,p:p,s:document.getElementById("s").value,ph:document.getElementById("ph").value.trim()});
+  save();document.getElementById("n").value="";document.getElementById("p").value="";
+  setCat("Zote");toast("Kifaa kimewekwa sokoni");window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+chips();render();drawCart();
+</script>
+</body>
+</html>
